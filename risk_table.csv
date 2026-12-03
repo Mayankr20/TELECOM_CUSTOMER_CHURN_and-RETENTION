@@ -1,0 +1,51 @@
+customerID,Contract,risk_score,driver1,w1,driver2,w2,driver3,w3,suggested_action
+2495-INZWQ,Month-to-month,0.995,SatisfactionScore <= -1.26,0.522,OnlineSecurity_No internet service <= 0.00,0.074,CallDropRatePct > 0.88,0.065,Senior agent callback
+0506-LVNGN,Month-to-month,0.995,SatisfactionScore <= -1.26,0.506,DroppedCalls30D > 0.63,0.087,0.00 < TechSupport_No <= 1.00,0.071,Senior agent callback
+2482-CZGBB,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.522,ContractExpiring30D <= -0.17,0.155,MultipleLines_No phone service <= 0.00,0.092,Senior agent callback
+9221-OTIVJ,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.499,ContractExpiring30D <= -0.17,0.248,PaymentMethod_Credit card (automatic) <= 0.00,0.06,Senior agent callback
+1768-ZAIFU,Month-to-month,0.995,SatisfactionScore <= -1.26,0.49,ContractExpiring30D <= -0.17,0.181,DroppedCalls30D > 0.63,0.089,Senior agent callback
+3707-GNWHM,Month-to-month,0.995,SatisfactionScore <= -1.26,0.503,-0.65 < MonthlyCharges <= 0.32,0.088,OnlineSecurity_Yes <= 0.00,0.071,Senior agent callback
+8676-TRMJS,Month-to-month,0.995,SatisfactionScore <= -1.26,0.496,tenure <= -1.10,0.075,TechSupport_No internet service <= 0.00,0.058,Senior agent callback
+5376-DEQCP,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.515,DroppedCalls30D > 0.63,0.095,OnlineSecurity_No internet service <= 0.00,0.06,Senior agent callback
+6910-HADCM,Month-to-month,0.995,SatisfactionScore <= -1.26,0.51,ContractExpiring30D <= -0.17,0.092,SeniorCitizen <= -0.44,0.06,Senior agent callback
+0295-PPHDO,Month-to-month,0.995,SatisfactionScore <= -1.26,0.511,ContractExpiring30D <= -0.17,0.101,BillingSpikePct > 0.97,0.092,Senior agent callback
+4873-ILOLJ,Month-to-month,0.995,SatisfactionScore <= -1.26,0.521,BillingSpikePct > 0.97,0.053,TenureGroup_7-12 <= 0.00,0.053,Senior agent callback
+0390-DCFDQ,Month-to-month,0.995,SatisfactionScore <= -1.26,0.503,Contract_Two year <= 0.00,0.062,0.67 < OnlineBackup_No <= 1.00,0.052,Senior agent callback
+9283-LZQOH,Month-to-month,0.995,SatisfactionScore <= -1.26,0.489,CustServiceCalls30D > 0.67,0.075,StreamingMovies_No internet service <= 0.00,0.063,Senior agent callback
+0970-ETWGE,Month-to-month,0.995,SatisfactionScore <= -1.26,0.5,-0.17 < CustServiceCalls30D <= 0.67,0.068,TechSupport_No internet service <= 0.00,0.064,Senior agent callback
+5159-YFPKQ,Month-to-month,0.995,SatisfactionScore <= -1.26,0.49,Contract_One year <= 0.00,0.075,CustServiceCalls30D > 0.67,0.074,Senior agent callback
+4229-CZMLL,Month-to-month,0.995,SatisfactionScore <= -1.26,0.501,ContractExpiring30D <= -0.17,0.16,BillingSpikePct > 0.97,0.092,Senior agent callback
+4806-KEXQR,Month-to-month,0.995,SatisfactionScore <= -1.26,0.491,ContractExpiring30D <= -0.17,0.168,BillingSpikePct > 0.97,0.124,Senior agent callback
+3519-ZKXGG,Month-to-month,0.995,SatisfactionScore <= -1.26,0.502,PaymentMethod_Bank transfer (automatic) <= 0.00,0.056,BillingSpikePct > 0.97,0.038,Senior agent callback
+9248-OJYKK,Month-to-month,0.995,SatisfactionScore <= -1.26,0.533,InternetService_No <= 0.00,0.112,TenureGroup_7-12 <= 0.00,0.081,Senior agent callback
+8988-ECPJR,Month-to-month,0.995,SatisfactionScore <= -1.26,0.47,BillingSpikePct > 0.97,0.101,StreamingTV_No internet service <= 0.00,0.092,Senior agent callback
+8083-YTZES,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.47,MultipleLines_No phone service <= 0.00,0.115,BillingSpikeFlag <= -0.66,0.071,Senior agent callback
+3585-ISXZP,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.487,TechSupport_No internet service <= 0.00,0.088,DroppedCalls30D > 0.63,0.069,Senior agent callback
+1448-PWKYE,Month-to-month,0.995,SatisfactionScore <= -1.26,0.488,0.00 < Contract_Month-to-month <= 1.00,0.099,BillingSpikePct > 0.97,0.08,Senior agent callback
+8245-UMPYT,Month-to-month,0.995,SatisfactionScore <= -1.26,0.506,-0.17 < CustServiceCalls30D <= 0.67,0.106,TenureGroup_0-6 <= 0.00,0.056,Senior agent callback
+8650-RHRKE,Month-to-month,0.995,SatisfactionScore <= -1.26,0.494,MultipleLines_No phone service > 0.00,0.069,DroppedCalls30D > 0.63,0.064,Senior agent callback
+9611-CTWIH,Month-to-month,0.995,SatisfactionScore <= -1.26,0.518,BillingSpikePct > 0.97,0.118,InternetService_No <= 0.00,0.063,Senior agent callback
+7912-SYRQT,Month-to-month,0.995,SatisfactionScore <= -1.26,0.533,OnlineSecurity_Yes <= 0.00,0.076,0.00 < OnlineSecurity_No <= 1.00,0.066,Senior agent callback
+4713-LZDRV,Month-to-month,0.995,SatisfactionScore <= -1.26,0.527,BillingSpikePct > 0.97,0.097,MultipleLines_No phone service <= 0.00,0.087,Senior agent callback
+8714-EUHJO,Month-to-month,0.995,SatisfactionScore <= -1.26,0.521,DroppedCalls30D > 0.63,0.132,MultipleLines_No phone service <= 0.00,0.078,Senior agent callback
+9878-TNQGW,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.493,0.51 < gender_Male <= 1.00,0.058,0.00 < StreamingTV_No <= 1.00,0.05,Senior agent callback
+4415-IJZTP,Month-to-month,0.995,SatisfactionScore <= -1.26,0.487,CallDropRatePct > 0.88,0.071,OnlineSecurity_No internet service <= 0.00,0.06,Senior agent callback
+9840-DVNDC,Month-to-month,0.995,SatisfactionScore <= -1.26,0.494,TechSupport_No internet service <= 0.00,0.066,OnlineBackup_Yes <= 0.00,0.06,Senior agent callback
+6979-ZNSFF,Month-to-month,0.995,SatisfactionScore <= -1.26,0.497,ContractExpiring30D <= -0.17,0.084,BillingSpikePct > 0.97,0.083,Senior agent callback
+9057-SIHCH,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.515,BillingSpikePct > 0.97,0.092,StreamingTV_No internet service <= 0.00,0.064,Senior agent callback
+1320-HTRDR,Month-to-month,0.995,SatisfactionScore <= -1.26,0.52,ContractExpiring30D <= -0.17,0.114,PaymentMethod_Bank transfer (automatic) <= 0.00,0.087,Senior agent callback
+2959-MJHIC,Month-to-month,0.995,SatisfactionScore <= -1.26,0.52,MultipleLines_No phone service <= 0.00,0.105,BillingSpikePct > 0.97,0.092,Senior agent callback
+6230-BSUXY,Month-to-month,0.995,SatisfactionScore <= -1.26,0.518,CustServiceCalls30D > 0.67,0.096,StreamingMovies_No internet service <= 0.00,0.059,Senior agent callback
+1820-TQVEV,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.475,tenure <= -1.10,0.086,-0.89 < HasFiber <= 1.13,0.071,Senior agent callback
+9685-WKZGT,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.477,-0.88 < TotalCharges <= -0.51,0.066,-,0.0,Senior agent callback
+3721-CNEYS,Month-to-month,0.995,SatisfactionScore <= -1.26,0.516,DroppedCalls30D > 0.63,0.073,-0.71 < ElectronicCheck <= 1.41,0.069,Senior agent callback
+9747-DDZOS,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.499,StreamingTV_Yes <= 0.00,0.085,StreamingTV_No internet service <= 0.00,0.073,Senior agent callback
+1853-UDXBW,Month-to-month,0.995,SatisfactionScore <= -1.26,0.487,BillingSpikePct > 0.97,0.096,0.00 < OnlineSecurity_No <= 1.00,0.063,Senior agent callback
+3006-XIMLN,Month-to-month,0.995,SatisfactionScore <= -1.26,0.512,LowSat_x_HighCalls > -0.30,0.074,ContractExpiring30D <= -0.17,0.068,Senior agent callback
+1980-KXVPM,Month-to-month,0.995,SatisfactionScore <= -1.26,0.487,HighSupportCalls <= -0.39,0.087,0.00 < OnlineSecurity_No <= 1.00,0.082,Senior agent callback
+7130-VTEWQ,Month-to-month,0.995,SatisfactionScore <= -1.26,0.533,DroppedCalls30D > 0.63,0.074,-0.17 < CustServiceCalls30D <= 0.67,0.054,Senior agent callback
+7249-WBIYX,Month-to-month,0.995,-1.26 < SatisfactionScore <= -0.59,0.467,0.32 < MonthlyCharges <= 0.87,0.112,CustServiceCalls30D > 0.67,0.083,Senior agent callback
+4512-ZUIYL,Month-to-month,0.994,SatisfactionScore <= -1.26,0.499,BillingSpikePct > 0.97,0.093,-0.17 < CustServiceCalls30D <= 0.67,0.089,Senior agent callback
+8361-LTMKD,Month-to-month,0.994,-1.26 < SatisfactionScore <= -0.59,0.487,0.00 < Contract_Month-to-month <= 1.00,0.08,ContractExpiring30D <= -0.17,0.077,Senior agent callback
+9465-RWMXL,Month-to-month,0.994,SatisfactionScore <= -1.26,0.495,ContractExpiring30D <= -0.17,0.134,CallDropRatePct > 0.88,0.064,Senior agent callback
+6304-IJFSQ,Month-to-month,0.994,SatisfactionScore <= -1.26,0.493,DroppedCalls30D > 0.63,0.096,Contract_Two year <= 0.00,0.056,Senior agent callback
