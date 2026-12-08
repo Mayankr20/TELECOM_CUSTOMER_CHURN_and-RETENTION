@@ -1,29 +1,28 @@
 """
 Telecom Customer Churn Prevention & Retention Dashboard
+Simple · Clear sections · Presentation-ready
 Run: streamlit run dashboard.py
 """
 
-import os
 from pathlib import Path
-
-import numpy as np
 import pandas as pd
 import streamlit as st
 import plotly.express as px
-import plotly.graph_objects as go
 
 # -----------------------------------------------------------------------------
 # Page config
 # -----------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Churn Prevention & Retention Engine",
+    page_title="Churn Prevention Dashboard",
     page_icon="📡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
+BASE = Path(__file__).resolve().parent
+
 # -----------------------------------------------------------------------------
-# Styling
+# Styling + light motion
 # -----------------------------------------------------------------------------
 st.markdown(
     """
@@ -34,67 +33,71 @@ st.markdown(
         font-family: 'Inter', sans-serif;
     }
 
-    .main-header {
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%);
-        padding: 1.6rem 2rem;
-        border-radius: 16px;
-        margin-bottom: 1.5rem;
-        color: white;
-        box-shadow: 0 10px 40px rgba(14, 165, 233, 0.25);
+    .block-container {
+        animation: fadeIn 0.4s ease-out;
     }
-    .main-header h1 {
-        margin: 0;
-        font-size: 1.85rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-    }
-    .main-header p {
-        margin: 0.35rem 0 0 0;
-        opacity: 0.88;
-        font-size: 0.95rem;
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
     }
 
-    .kpi-card {
-        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-        border: 1px solid #e2e8f0;
+    .hero {
+        background: linear-gradient(120deg, #0f172a, #1e3a5f, #0ea5e9);
+        padding: 1.4rem 1.8rem;
         border-radius: 14px;
-        padding: 1.15rem 1.25rem;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-        height: 100%;
+        color: white;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 8px 28px rgba(14, 165, 233, 0.22);
     }
-    .kpi-label {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #64748b;
-        font-weight: 600;
-        margin-bottom: 0.35rem;
-    }
-    .kpi-value {
-        font-size: 1.75rem;
+    .hero h1 {
+        margin: 0;
+        font-size: 1.65rem;
         font-weight: 700;
-        color: #0f172a;
-        line-height: 1.15;
     }
-    .kpi-sub {
-        font-size: 0.8rem;
-        color: #94a3b8;
-        margin-top: 0.25rem;
+    .hero p {
+        margin: 0.3rem 0 0 0;
+        opacity: 0.9;
+        font-size: 0.92rem;
     }
 
     .section-title {
-        font-size: 1.15rem;
+        font-size: 1.08rem;
         font-weight: 700;
         color: #0f172a;
-        margin: 0.5rem 0 0.75rem 0;
+        margin: 1.1rem 0 0.6rem 0;
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid #e2e8f0;
     }
 
-    .action-badge {
-        display: inline-block;
-        padding: 0.2rem 0.55rem;
-        border-radius: 999px;
-        font-size: 0.75rem;
+    .kpi-box {
+        background: linear-gradient(145deg, #f8fafc, #ffffff);
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        text-align: center;
+        height: 100%;
+        transition: transform 0.2s ease;
+    }
+    .kpi-box:hover {
+        transform: translateY(-3px);
+    }
+    .kpi-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
         font-weight: 600;
+    }
+    .kpi-value {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-top: 0.2rem;
+    }
+    .kpi-sub {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 0.15rem;
     }
 
     div[data-testid="stSidebar"] {
@@ -103,52 +106,37 @@ st.markdown(
     div[data-testid="stSidebar"] * {
         color: #e2e8f0 !important;
     }
-    div[data-testid="stSidebar"] .stSelectbox label,
-    div[data-testid="stSidebar"] .stSlider label,
-    div[data-testid="stSidebar"] .stMultiSelect label {
+    div[data-testid="stSidebar"] label {
         color: #94a3b8 !important;
-    }
-
-    .stDataFrame {
-        border-radius: 12px;
-        overflow: hidden;
     }
 </style>
 """,
     unsafe_allow_html=True,
 )
 
-BASE = Path(__file__).resolve().parent
 
-
+# -----------------------------------------------------------------------------
+# Data loaders
+# -----------------------------------------------------------------------------
 @st.cache_data
-def load_risk_table():
-    path = BASE / "risk_table.csv"
+def load_csv(name: str) -> pd.DataFrame:
+    path = BASE / name
     if not path.exists():
         return pd.DataFrame()
-    df = pd.read_csv(path)
-    return df
-
-
-@st.cache_data
-def load_enhanced_data():
-    path = BASE / "Telco_Churn_Enhanced.csv"
-    if not path.exists():
+    try:
+        return pd.read_csv(path)
+    except Exception:
         return pd.DataFrame()
-    return pd.read_csv(path)
 
 
-@st.cache_data
-def load_shap_importance():
-    path = BASE / "shap_importance.csv"
-    if not path.exists():
-        return pd.DataFrame()
-    return pd.read_csv(path)
+risk = load_csv("risk_table.csv")
+raw = load_csv("Telco_Churn_Enhanced.csv")
+shap_imp = load_csv("shap_importance.csv")
 
 
-def kpi_html(label, value, sub=""):
+def kpi(label: str, value: str, sub: str = "") -> str:
     return f"""
-    <div class="kpi-card">
+    <div class="kpi-box">
         <div class="kpi-label">{label}</div>
         <div class="kpi-value">{value}</div>
         <div class="kpi-sub">{sub}</div>
@@ -161,39 +149,36 @@ def kpi_html(label, value, sub=""):
 # -----------------------------------------------------------------------------
 st.markdown(
     """
-<div class="main-header">
-    <h1>Telecom Customer Churn Prevention &amp; Retention Engine</h1>
-    <p>Stacked ensemble · SMOTE · Ridge / Lasso / Elastic Net · LIME + SHAP · Retention actions</p>
+<div class="hero">
+    <h1>📡 Churn Prevention & Retention Engine</h1>
+    <p>Stacked Ensemble · SMOTE · LIME · SHAP · Actionable Retention</p>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
-risk = load_risk_table()
-raw = load_enhanced_data()
-shap_imp = load_shap_importance()
-
 # -----------------------------------------------------------------------------
 # Sidebar filters
 # -----------------------------------------------------------------------------
-st.sidebar.markdown("### Filters")
+st.sidebar.markdown("### 🔎 Filters")
 st.sidebar.markdown("---")
 
-min_score = 0.5
-max_score = 1.0
 if not risk.empty and "risk_score" in risk.columns:
-    min_score = float(risk["risk_score"].min())
-    max_score = float(risk["risk_score"].max())
+    score_range = st.sidebar.slider(
+        "Risk score range",
+        min_value=0.0,
+        max_value=1.0,
+        value=(0.70, 1.0),
+        step=0.01,
+    )
+else:
+    score_range = (0.7, 1.0)
 
-score_range = st.sidebar.slider(
-    "Risk score range",
-    min_value=0.0,
-    max_value=1.0,
-    value=(max(min_score, 0.7), max_score),
-    step=0.01,
+contracts = (
+    sorted(risk["Contract"].dropna().unique().tolist())
+    if (not risk.empty and "Contract" in risk.columns)
+    else []
 )
-
-contracts = sorted(risk["Contract"].dropna().unique().tolist()) if not risk.empty and "Contract" in risk.columns else []
 selected_contracts = st.sidebar.multiselect(
     "Contract type",
     options=contracts,
@@ -202,7 +187,7 @@ selected_contracts = st.sidebar.multiselect(
 
 actions = (
     sorted(risk["suggested_action"].dropna().unique().tolist())
-    if not risk.empty and "suggested_action" in risk.columns
+    if (not risk.empty and "suggested_action" in risk.columns)
     else []
 )
 selected_actions = st.sidebar.multiselect(
@@ -216,19 +201,19 @@ search_id = st.sidebar.text_input("Search Customer ID", placeholder="e.g. 9611-C
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     """
-**Model stack**
-- Logistic Regression
-- Ridge (L2) · Lasso (L1) · Elastic Net
+**Models used**
+- Logistic / Ridge / Lasso / Elastic Net
 - Decision Tree · Random Forest
-- Stacked Ensemble + SMOTE
-- LIME explanations
+- **Stacked Ensemble + SMOTE**
+- LIME (local) · SHAP (global)
 """
 )
 
 # -----------------------------------------------------------------------------
-# Filter data
+# Apply filters (safe)
 # -----------------------------------------------------------------------------
 filtered = risk.copy()
+
 if not filtered.empty:
     if "risk_score" in filtered.columns:
         filtered = filtered[
@@ -241,58 +226,74 @@ if not filtered.empty:
         filtered = filtered[filtered["suggested_action"].isin(selected_actions)]
     if search_id.strip() and "customerID" in filtered.columns:
         filtered = filtered[
-            filtered["customerID"].astype(str).str.contains(search_id.strip(), case=False)
+            filtered["customerID"].astype(str).str.contains(
+                search_id.strip(), case=False, na=False
+            )
         ]
 
 # -----------------------------------------------------------------------------
-# KPIs
+# 1. Overview KPIs
 # -----------------------------------------------------------------------------
+st.markdown('<div class="section-title">1. Overview</div>', unsafe_allow_html=True)
+
 total_customers = len(raw) if not raw.empty else "—"
-churn_rate = f"{(raw['Churn'] == 'Yes').mean() * 100:.1f}%" if not raw.empty and "Churn" in raw.columns else "26.5%"
+churn_rate = (
+    f"{(raw['Churn'] == 'Yes').mean() * 100:.1f}%"
+    if (not raw.empty and "Churn" in raw.columns)
+    else "26.5%"
+)
 at_risk_count = len(risk) if not risk.empty else 0
-high_risk = int((risk["risk_score"] >= 0.9).sum()) if not risk.empty else 0
-avg_score = f"{risk['risk_score'].mean():.3f}" if not risk.empty else "—"
+high_risk = (
+    int((risk["risk_score"] >= 0.9).sum())
+    if (not risk.empty and "risk_score" in risk.columns)
+    else 0
+)
+avg_score = (
+    f"{risk['risk_score'].mean():.3f}"
+    if (not risk.empty and "risk_score" in risk.columns)
+    else "—"
+)
 
-c1, c2, c3, c4, c5 = st.columns(5)
-c1.markdown(kpi_html("Total customers", f"{total_customers:,}" if isinstance(total_customers, int) else total_customers, "Full base"), unsafe_allow_html=True)
-c2.markdown(kpi_html("Churn rate", churn_rate, "Historical"), unsafe_allow_html=True)
-c3.markdown(kpi_html("At-risk (LIME)", f"{at_risk_count:,}", "Above threshold"), unsafe_allow_html=True)
-c4.markdown(kpi_html("Critical (≥0.90)", f"{high_risk:,}", "Immediate action"), unsafe_allow_html=True)
-c5.markdown(kpi_html("Avg risk score", avg_score, "At-risk cohort"), unsafe_allow_html=True)
-
-st.markdown("")
+k1, k2, k3, k4, k5 = st.columns(5)
+k1.markdown(
+    kpi("Total Customers", f"{total_customers:,}" if isinstance(total_customers, int) else str(total_customers), "Full base"),
+    unsafe_allow_html=True,
+)
+k2.markdown(kpi("Churn Rate", churn_rate, "Historical"), unsafe_allow_html=True)
+k3.markdown(kpi("At-Risk", f"{at_risk_count:,}", "Above threshold"), unsafe_allow_html=True)
+k4.markdown(kpi("Critical (≥0.90)", f"{high_risk:,}", "Urgent"), unsafe_allow_html=True)
+k5.markdown(kpi("Avg Risk Score", avg_score, "At-risk group"), unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# Charts row
+# 2. Risk distribution & actions
 # -----------------------------------------------------------------------------
-left, right = st.columns([1.15, 1])
+st.markdown(
+    '<div class="section-title">2. Risk Distribution & Recommended Actions</div>',
+    unsafe_allow_html=True,
+)
+
+left, right = st.columns(2)
 
 with left:
-    st.markdown('<div class="section-title">Risk score distribution</div>', unsafe_allow_html=True)
-    if not risk.empty:
+    st.markdown("**Risk score distribution**")
+    if not risk.empty and "risk_score" in risk.columns:
         fig = px.histogram(
-            risk,
-            x="risk_score",
-            nbins=25,
-            color_discrete_sequence=["#0ea5e9"],
+            risk, x="risk_score", nbins=25, color_discrete_sequence=["#0ea5e9"]
         )
         fig.update_layout(
-            margin=dict(l=10, r=10, t=10, b=10),
-            height=300,
+            height=280,
+            margin=dict(l=10, r=10, t=20, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(248,250,252,1)",
+            plot_bgcolor="#f8fafc",
             xaxis_title="Risk score",
             yaxis_title="Customers",
-            bargap=0.08,
         )
-        fig.update_xaxes(gridcolor="#e2e8f0")
-        fig.update_yaxes(gridcolor="#e2e8f0")
         st.plotly_chart(fig, use_container_width=True)
     else:
-        st.info("risk_table.csv not found. Run the notebook first.")
+        st.info("Run the notebook to generate `risk_table.csv`.")
 
 with right:
-    st.markdown('<div class="section-title">Suggested actions mix</div>', unsafe_allow_html=True)
+    st.markdown("**Suggested actions mix**")
     if not risk.empty and "suggested_action" in risk.columns:
         action_counts = risk["suggested_action"].value_counts().reset_index()
         action_counts.columns = ["action", "count"]
@@ -300,15 +301,14 @@ with right:
             action_counts,
             names="action",
             values="count",
-            hole=0.55,
+            hole=0.5,
             color_discrete_sequence=px.colors.sequential.Blues_r,
         )
         fig2.update_layout(
-            margin=dict(l=10, r=10, t=10, b=10),
-            height=300,
+            height=280,
+            margin=dict(l=10, r=10, t=20, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
-            legend=dict(orientation="h", yanchor="bottom", y=-0.25, x=0.5, xanchor="center"),
-            showlegend=True,
+            legend=dict(orientation="h", y=-0.2, x=0.5, xanchor="center"),
         )
         fig2.update_traces(textposition="inside", textinfo="percent")
         st.plotly_chart(fig2, use_container_width=True)
@@ -316,10 +316,14 @@ with right:
         st.info("No action data available.")
 
 # -----------------------------------------------------------------------------
-# Contract vs risk
+# 3. Contract vs risk
 # -----------------------------------------------------------------------------
-st.markdown('<div class="section-title">Contract type vs average risk</div>', unsafe_allow_html=True)
-if not risk.empty and "Contract" in risk.columns:
+st.markdown(
+    '<div class="section-title">3. Contract Type vs Average Risk</div>',
+    unsafe_allow_html=True,
+)
+
+if not risk.empty and "Contract" in risk.columns and "risk_score" in risk.columns:
     by_contract = (
         risk.groupby("Contract", as_index=False)["risk_score"]
         .mean()
@@ -334,23 +338,33 @@ if not risk.empty and "Contract" in risk.columns:
         text=by_contract["risk_score"].round(3),
     )
     fig3.update_layout(
+        height=260,
         margin=dict(l=10, r=10, t=10, b=10),
-        height=280,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(248,250,252,1)",
+        plot_bgcolor="#f8fafc",
         coloraxis_showscale=False,
         xaxis_title="",
         yaxis_title="Avg risk score",
     )
     fig3.update_traces(textposition="outside")
     st.plotly_chart(fig3, use_container_width=True)
+else:
+    st.info("Contract data not available.")
 
 # -----------------------------------------------------------------------------
-# SHAP global importance
+# 4. SHAP global importance
 # -----------------------------------------------------------------------------
-st.markdown('<div class="section-title">SHAP – Global feature importance</div>', unsafe_allow_html=True)
-if not shap_imp.empty and {"feature", "mean_abs_shap"}.issubset(shap_imp.columns):
-    top_shap = shap_imp.head(15).sort_values("mean_abs_shap", ascending=True)
+st.markdown(
+    '<div class="section-title">4. SHAP – What Drives Churn Globally?</div>',
+    unsafe_allow_html=True,
+)
+
+if (
+    not shap_imp.empty
+    and "feature" in shap_imp.columns
+    and "mean_abs_shap" in shap_imp.columns
+):
+    top_shap = shap_imp.head(12).sort_values("mean_abs_shap", ascending=True)
     fig_shap = px.bar(
         top_shap,
         x="mean_abs_shap",
@@ -361,112 +375,108 @@ if not shap_imp.empty and {"feature", "mean_abs_shap"}.issubset(shap_imp.columns
         text=top_shap["mean_abs_shap"].round(4),
     )
     fig_shap.update_layout(
+        height=380,
         margin=dict(l=10, r=10, t=10, b=10),
-        height=420,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(248,250,252,1)",
+        plot_bgcolor="#f8fafc",
         coloraxis_showscale=False,
-        xaxis_title="Mean |SHAP value|",
+        xaxis_title="Mean |SHAP|",
         yaxis_title="",
     )
     st.plotly_chart(fig_shap, use_container_width=True)
+
     bar_png = BASE / "shap_summary_bar.png"
     bee_png = BASE / "shap_summary_beeswarm.png"
-    img_cols = st.columns(2)
+    img1, img2 = st.columns(2)
     if bar_png.exists():
-        img_cols[0].image(str(bar_png), caption="SHAP bar summary (from notebook)")
+        img1.image(str(bar_png), caption="SHAP Bar (from notebook)")
     if bee_png.exists():
-        img_cols[1].image(str(bee_png), caption="SHAP beeswarm (from notebook)")
+        img2.image(str(bee_png), caption="SHAP Beeswarm (from notebook)")
 else:
-    st.info(
-        "SHAP not generated yet. Notebook me **Section 10 (SHAP)** run karo — "
-        "`shap_importance.csv` banne ke baad yahan chart aa jayega."
-    )
+    st.info("Run Section 10 (SHAP) in the notebook to generate `shap_importance.csv`.")
 
 # -----------------------------------------------------------------------------
-# At-risk table with LIME drivers
+# 5. At-risk table
 # -----------------------------------------------------------------------------
 st.markdown(
-    f'<div class="section-title">At-risk customers with LIME top-3 drivers '
-    f'<span style="color:#64748b;font-weight:500;font-size:0.9rem;">'
+    f'<div class="section-title">5. At-Risk Customers + LIME Drivers '
+    f'<span style="color:#64748b;font-weight:500;font-size:0.85rem;">'
     f'({len(filtered)} shown)</span></div>',
     unsafe_allow_html=True,
 )
 
 if filtered.empty:
-    st.warning("No customers match the current filters.")
+    st.warning("No customers match the current filters. Adjust sidebar filters.")
 else:
-    display_cols = [
-        c
-        for c in [
-            "customerID",
-            "Contract",
-            "risk_score",
-            "driver1",
-            "w1",
-            "driver2",
-            "w2",
-            "driver3",
-            "w3",
-            "suggested_action",
-        ]
-        if c in filtered.columns
+    preferred = [
+        "customerID", "Contract", "risk_score",
+        "driver1", "w1", "driver2", "w2", "driver3", "w3",
+        "suggested_action",
     ]
-    show = filtered[display_cols].sort_values("risk_score", ascending=False)
+    display_cols = [c for c in preferred if c in filtered.columns]
+    show = filtered[display_cols].sort_values(
+        "risk_score", ascending=False
+    ) if "risk_score" in display_cols else filtered[display_cols]
 
     st.dataframe(
         show,
         use_container_width=True,
-        height=420,
+        height=380,
         column_config={
-            "customerID": st.column_config.TextColumn("Customer ID", width="medium"),
+            "customerID": st.column_config.TextColumn("Customer ID"),
             "Contract": st.column_config.TextColumn("Contract"),
             "risk_score": st.column_config.ProgressColumn(
-                "Risk score",
-                min_value=0,
-                max_value=1,
-                format="%.3f",
+                "Risk score", min_value=0.0, max_value=1.0, format="%.3f"
             ),
-            "driver1": st.column_config.TextColumn("LIME driver 1", width="large"),
-            "w1": st.column_config.NumberColumn("Weight 1", format="%.3f"),
-            "driver2": st.column_config.TextColumn("LIME driver 2", width="large"),
-            "w2": st.column_config.NumberColumn("Weight 2", format="%.3f"),
-            "driver3": st.column_config.TextColumn("LIME driver 3", width="large"),
-            "w3": st.column_config.NumberColumn("Weight 3", format="%.3f"),
-            "suggested_action": st.column_config.TextColumn("Suggested action", width="large"),
+            "driver1": st.column_config.TextColumn("LIME Driver 1", width="large"),
+            "w1": st.column_config.NumberColumn("W1", format="%.3f"),
+            "driver2": st.column_config.TextColumn("LIME Driver 2", width="large"),
+            "w2": st.column_config.NumberColumn("W2", format="%.3f"),
+            "driver3": st.column_config.TextColumn("LIME Driver 3", width="large"),
+            "w3": st.column_config.NumberColumn("W3", format="%.3f"),
+            "suggested_action": st.column_config.TextColumn("Suggested Action", width="large"),
         },
     )
 
-    csv_bytes = show.to_csv(index=False).encode("utf-8")
     st.download_button(
-        "Download filtered risk table (CSV)",
-        data=csv_bytes,
+        "⬇️ Download filtered table (CSV)",
+        data=show.to_csv(index=False).encode("utf-8"),
         file_name="filtered_risk_table.csv",
         mime="text/csv",
     )
 
 # -----------------------------------------------------------------------------
-# Customer detail panel
+# 6. Customer deep-dive
 # -----------------------------------------------------------------------------
-st.markdown('<div class="section-title">Customer detail</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title">6. Customer Deep-Dive</div>', unsafe_allow_html=True)
 
 if not filtered.empty and "customerID" in filtered.columns:
-    pick = st.selectbox(
-        "Select a customer",
-        options=filtered.sort_values("risk_score", ascending=False)["customerID"].tolist(),
+    options = (
+        filtered.sort_values("risk_score", ascending=False)["customerID"].tolist()
+        if "risk_score" in filtered.columns
+        else filtered["customerID"].tolist()
     )
+    pick = st.selectbox("Select a customer", options=options)
+
     row = filtered[filtered["customerID"] == pick].iloc[0]
 
-    d1, d2, d3 = st.columns(3)
-    d1.metric("Risk score", f"{row['risk_score']:.3f}")
-    d2.metric("Contract", str(row.get("Contract", "—")))
-    d3.metric("Action", str(row.get("suggested_action", "—")))
+    m1, m2, m3 = st.columns(3)
+    m1.metric(
+        "Risk Score",
+        f"{float(row['risk_score']):.3f}" if "risk_score" in row.index else "—",
+    )
+    m2.metric("Contract", str(row["Contract"]) if "Contract" in row.index else "—")
+    m3.metric(
+        "Recommended Action",
+        str(row["suggested_action"]) if "suggested_action" in row.index else "—",
+    )
 
     drivers = []
     for i in (1, 2, 3):
         dcol, wcol = f"driver{i}", f"w{i}"
         if dcol in row.index and pd.notna(row[dcol]) and str(row[dcol]) != "-":
-            drivers.append({"Driver": str(row[dcol]), "Weight": float(row[wcol]) if wcol in row.index else 0.0})
+            weight = float(row[wcol]) if wcol in row.index and pd.notna(row[wcol]) else 0.0
+            drivers.append({"Driver": str(row[dcol]), "Weight": weight})
 
     if drivers:
         ddf = pd.DataFrame(drivers)
@@ -480,21 +490,23 @@ if not filtered.empty and "customerID" in filtered.columns:
             text=ddf["Weight"].round(3),
         )
         fig4.update_layout(
-            margin=dict(l=10, r=10, t=20, b=10),
-            height=260,
+            height=240,
+            margin=dict(l=10, r=10, t=30, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(248,250,252,1)",
+            plot_bgcolor="#f8fafc",
             coloraxis_showscale=False,
             yaxis=dict(autorange="reversed"),
-            title=f"LIME top drivers — {pick}",
+            title=f"Top LIME drivers — {pick}",
         )
         st.plotly_chart(fig4, use_container_width=True)
+else:
+    st.info("Adjust filters so at least one customer is available.")
 
 # -----------------------------------------------------------------------------
 # Footer
 # -----------------------------------------------------------------------------
 st.markdown("---")
 st.caption(
-    "Project 5 · Syllabus: Logistic Regression · Decision Trees · Random Forests & Stacking · LIME & SHAP · "
-    "SMOTE + Ridge / Lasso / Elastic Net for performance"
+    "Project · Logistic Regression · Decision Trees · Random Forest & Stacking · "
+    "SMOTE · Ridge / Lasso / Elastic Net · LIME & SHAP"
 )
